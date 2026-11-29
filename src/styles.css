@@ -224,3 +224,13 @@ button:focus-visible { outline: 3px solid #ffb84d; outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) {
   .l11-eat img { animation: none; opacity: 0.6; }
 }
+
+/* Lesson 1.2 */
+.l12-step { margin: 0; font-weight: 600; color: #5b6b8c; text-align: center; }
+.l12-camera:empty { display: none; }
+.l12-controls { display: flex; flex-direction: column; gap: 14px; }
+.l12-hint { margin: 0; color: #5b6b8c; line-height: 1.5; }
+.l12-result { display: flex; flex-direction: column; gap: 14px; }
+.l12-breakdown { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 1.15rem; font-weight: 600; }
+.l12-thumbs { display: flex; gap: 6px; overflow-x: auto; min-block-size: 40px; }
+.l12-thumbs img { flex: none; inline-size: 40px; block-size: 40px; border-radius: 8px; }

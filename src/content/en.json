@@ -66,5 +66,19 @@
   "l11.finish": "On to the next lesson!",
   "l11.welcomeBack": "Welcome back! I still have what I learned from your pictures. What shall we do?",
   "l11.keepNoor": "Continue with my Noor",
-  "l11.teachAgain": "Teach Noor again"
+  "l11.teachAgain": "Teach Noor again",
+  "l12.step": "Thing {i} of 3",
+  "l12.showMe": "Now show me a different {name}, or the same one from a new angle. Hold the button for 5 pictures. These pictures are a test (Test): I will not learn from them!",
+  "l12.thumbs": "Test pictures of {name}",
+  "l12.next": "Next thing",
+  "l12.check": "Test Noor!",
+  "l12.result": "Noor got {correct} of {total}!",
+  "l12.breakdown": "{name}: {correct} of {total}",
+  "l12.discover": "These pictures were new to me, and I did not learn from them. We can tell I really learned only when I do well on new things I have never seen!",
+  "l12.finish": "On to the next lesson!",
+  "l12.welcomeBack": "Welcome back! We already tested me on new things. What shall we do?",
+  "l12.continue": "On to the next lesson",
+  "l12.testAgain": "Test Noor again",
+  "l12.needTeaching": "I need to be taught first! Show me some things, then we can test me.",
+  "l12.goTeach": "Teach Noor first"
 }

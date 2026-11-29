@@ -166,8 +166,8 @@ test('full lesson with fake camera reaches live recognition and saves model', as
   };
   expect(progress.classNames).toEqual(names);
   expect(progress.lessonDone['1.1']).toBe(true);
-  // The camera is released when the lesson ends.
-  await expect(page.locator('video')).toHaveCount(0);
+  // The lesson's camera is released when the lesson ends (1.2 opens its own).
+  await expect(page.locator('.l11-camera video')).toHaveCount(0);
 });
 
 test('lesson runs in Arabic with the real model', async ({ page }) => {

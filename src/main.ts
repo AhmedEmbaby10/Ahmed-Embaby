@@ -6,6 +6,7 @@ import { introScreen } from './screens/intro';
 import { observerScreen } from './screens/observer';
 import { placeholderScreen } from './screens/placeholder';
 import { lesson11 } from './lessons/l1_1';
+import { lesson12 } from './lessons/l1_2';
 
 registerScreen('lang', langScreen);
 registerScreen('intro', introScreen);
@@ -13,5 +14,6 @@ registerScreen('observer', observerScreen);
 // Lessons start as placeholders; each lesson task registers its real screen below these.
 for (const id of LESSONS) registerScreen(id, placeholderScreen(id));
 registerScreen('1.1', lesson11);
+registerScreen('1.2', lesson12);
 
 void startApp(document.getElementById('app')!);
