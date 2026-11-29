@@ -152,3 +152,75 @@ button:focus-visible { outline: 3px solid #ffb84d; outline-offset: 2px; }
   color: #fff;
   font: inherit;
 }
+
+/* Shared camera view */
+.camera-view { position: relative; }
+.camera-video {
+  display: block;
+  inline-size: 100%;
+  aspect-ratio: 4 / 3;
+  max-block-size: 34vh;
+  object-fit: cover;
+  border-radius: 20px;
+  background: #1b2438;
+}
+.camera-flip {
+  position: absolute;
+  inset-block-end: 10px;
+  inset-inline-end: 10px;
+  min-block-size: 48px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 14px;
+  background: rgb(255 255 255 / 0.9);
+  color: #1b2438;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+.camera-error { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.camera-retry, .capture-button {
+  min-block-size: 56px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 16px;
+  font: inherit;
+  font-weight: 600;
+  background: #3a6ff0;
+  color: #fff;
+}
+.capture-button { inline-size: 100%; background: #ffb84d; color: #1b2438; }
+.capture-button:disabled, .primary-button:disabled { opacity: 0.5; }
+
+/* Lesson 1.1 */
+.l11-step { margin: 0; font-weight: 600; color: #5b6b8c; text-align: center; }
+.l11-camera:empty { display: none; }
+.l11-controls { display: flex; flex-direction: column; gap: 14px; }
+.l11-names { display: flex; flex-direction: column; gap: 14px; }
+.l11-name { display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.l11-name input {
+  min-block-size: 48px;
+  padding-inline: 14px;
+  border: 2px solid #c9d4ea;
+  border-radius: 14px;
+  font: inherit;
+  background: #fff;
+}
+.l11-name input[aria-invalid='true'] { border-color: #ffb84d; background: #fff7e8; }
+.l11-hint { margin: 0; color: #5b6b8c; line-height: 1.5; }
+.l11-thumbs { display: flex; gap: 6px; overflow-x: auto; min-block-size: 40px; }
+.l11-thumbs img { flex: none; inline-size: 40px; block-size: 40px; border-radius: 8px; }
+.l11-live-label { margin: 0; min-block-size: 1.5em; font-size: 1.6rem; font-weight: 700; text-align: center; }
+.l11-eat { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.l11-eat img {
+  inline-size: 44px;
+  block-size: 44px;
+  border-radius: 8px;
+  animation: l11-eat 700ms ease-in forwards;
+}
+@keyframes l11-eat {
+  to { transform: translateY(-160px) scale(0.2); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .l11-eat img { animation: none; opacity: 0.6; }
+}

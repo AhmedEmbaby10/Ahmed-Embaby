@@ -8,6 +8,7 @@ import {
 } from './storage';
 import { EVENT_SCREEN, EVENT_START, backTarget, newProgress } from './state';
 import { renderSettings } from './screens/settings';
+import { testHooks } from './testHooks';
 
 export type AppCtx = {
   progress: Progress;
@@ -135,6 +136,8 @@ export async function startApp(root: HTMLElement): Promise<void> {
 
   function embedder(): Promise<Embedder> {
     if (embedderPromise) return embedderPromise;
+    const stub = testHooks()?.embedder;
+    if (stub) return (embedderPromise = Promise.resolve(stub));
     const waking = document.createElement('div');
     waking.className = 'waking';
     renderNoor(waking, 'thinking', t('app.waking'));
