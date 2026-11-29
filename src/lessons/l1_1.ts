@@ -54,7 +54,7 @@ function para(cls: string, text = ''): HTMLParagraphElement {
 export const lesson11: Screen = (root, ctx) => {
   let disposed = false;
   let view: CameraView | null = null;
-  let liveTimer: ReturnType<typeof setInterval> | undefined;
+  let liveTimer: ReturnType<typeof setTimeout> | undefined;
   let eatTimer: ReturnType<typeof setTimeout> | undefined;
   let activeCapture: HTMLButtonElement | null = null;
 
@@ -213,7 +213,10 @@ export const lesson11: Screen = (root, ctx) => {
     let shown = '';
     let candidate = '';
     let lastSpoke = 0;
-    liveTimer = setInterval(() => {
+    const tick = () => {
+      if (disposed) return;
+      // Chained, not an interval: on a slow phone a late frame never queues up another.
+      liveTimer = setTimeout(tick, LIVE_INTERVAL_MS);
       if (video.readyState < HAVE_CURRENT_DATA) return;
       let top: string;
       try {
@@ -221,10 +224,10 @@ export const lesson11: Screen = (root, ctx) => {
       } catch {
         return;
       }
-      // Announce a new label only after two frames agree, so it does not flicker.
+      // The first answer shows at once; changing it needs two frames in a row, so it does not flicker.
       const steady = top === candidate;
       candidate = top;
-      if (!steady || top === shown) return;
+      if (top === shown || (shown && !steady)) return;
       shown = top;
       label.textContent = top;
       const line = t('l11.liveSays', { name: top });
@@ -234,11 +237,12 @@ export const lesson11: Screen = (root, ctx) => {
         lastSpoke = now;
         speak(line, getLang());
       }
-    }, LIVE_INTERVAL_MS);
+    };
+    tick();
   }
 
   function showDiscover(): void {
-    clearInterval(liveTimer);
+    clearTimeout(liveTimer);
     stopCamera();
     renderNoor(noor, 'proud', t('l11.discover'));
     const finish = button('primary-button', t('l11.finish'));
@@ -261,7 +265,7 @@ export const lesson11: Screen = (root, ctx) => {
 
   return () => {
     disposed = true;
-    clearInterval(liveTimer);
+    clearTimeout(liveTimer);
     clearTimeout(eatTimer);
     releaseCapture();
     stopCamera();
