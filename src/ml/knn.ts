@@ -42,6 +42,11 @@ export class KnnClassifier {
     if (list) this.examples.set(label, list.slice(0, Math.max(0, n)));
   }
 
+  /** Forgets a label and all its examples. */
+  removeLabel(label: string): void {
+    this.examples.delete(label);
+  }
+
   clear(): void {
     this.examples.clear();
   }

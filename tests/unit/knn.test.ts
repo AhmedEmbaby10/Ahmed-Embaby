@@ -70,6 +70,21 @@ describe('KnnClassifier', () => {
     expect(clf.toJSON().examples.A[0][0]).toBeCloseTo(1, 6);
   });
 
+  it('removeLabel deletes the label and its examples', () => {
+    const clf = trained();
+    clf.removeLabel('B');
+    expect(clf.labels()).toEqual(['A', 'C']);
+    expect(clf.count('B')).toBe(0);
+    expect(Object.keys(clf.toJSON().examples)).toEqual(['A', 'C']);
+    expect(Object.keys(clf.predict(noisy(ANCHORS.B, rng(3))).confidences).sort()).toEqual(['A', 'C']);
+  });
+
+  it('removeLabel of an unknown label does nothing', () => {
+    const clf = trained();
+    clf.removeLabel('Z');
+    expect(clf.labels()).toEqual(['A', 'B', 'C']);
+  });
+
   it('round-trips through JSON', () => {
     const clf = trained();
     const copy = KnnClassifier.fromJSON(JSON.parse(JSON.stringify(clf.toJSON())));

@@ -245,3 +245,15 @@ button:focus-visible { outline: 3px solid #ffb84d; outline-offset: 2px; }
 .conf-track { display: block; block-size: 16px; border-radius: 8px; background: #e8eef9; overflow: hidden; }
 .conf-fill { display: block; block-size: 100%; border-radius: 8px; background: #ffb84d; transition: inline-size 0.2s; }
 .conf-value { text-align: end; font-variant-numeric: tabular-nums; }
+
+/* Lesson 1.4 */
+.l14-camera:empty { display: none; }
+.l14-controls { display: flex; flex-direction: column; gap: 14px; }
+.l14-hint { margin: 0; color: #5b6b8c; line-height: 1.5; }
+.l14-thumbs { display: flex; gap: 6px; overflow-x: auto; min-block-size: 40px; }
+.l14-thumbs img { flex: none; inline-size: 40px; block-size: 40px; border-radius: 8px; }
+.l14-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.l14-card:disabled { opacity: 0.5; }
+.l14-counts { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-weight: 600; }
+.l14-count-weak { color: #c0392b; }
+.l14-score { margin: 0; font-size: 2rem; font-weight: 700; text-align: center; font-variant-numeric: tabular-nums; }

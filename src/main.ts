@@ -8,6 +8,7 @@ import { placeholderScreen } from './screens/placeholder';
 import { lesson11 } from './lessons/l1_1';
 import { lesson12 } from './lessons/l1_2';
 import { lesson13 } from './lessons/l1_3';
+import { lesson14 } from './lessons/l1_4';
 
 registerScreen('lang', langScreen);
 registerScreen('intro', introScreen);
@@ -17,5 +18,6 @@ for (const id of LESSONS) registerScreen(id, placeholderScreen(id));
 registerScreen('1.1', lesson11);
 registerScreen('1.2', lesson12);
 registerScreen('1.3', lesson13);
+registerScreen('1.4', lesson14);
 
 void startApp(document.getElementById('app')!);

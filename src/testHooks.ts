@@ -4,6 +4,8 @@ import type { Embedder } from './ml/embedder';
 export type NoorTestHooks = {
   /** Used instead of the real model, so lessons run fast and deterministically. */
   embedder?: Embedder;
+  /** Makes lesson 1.4 take its look-alike path even when Noor already made mistakes. */
+  forceFallback?: boolean;
 };
 
 declare global {
