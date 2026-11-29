@@ -19,7 +19,9 @@ export function speak(text: string, lang: Lang): void {
   s.speak(utterance);
 }
 
-/** Voices often load late on Android; calls back whenever the list changes. */
-export function onVoicesChanged(listener: () => void): void {
-  synth()?.addEventListener?.('voiceschanged', listener);
+/** Voices often load late on Android. Calls back when the list changes; returns an unsubscribe. */
+export function onVoicesChanged(listener: () => void): () => void {
+  const s = synth();
+  s?.addEventListener?.('voiceschanged', listener);
+  return () => s?.removeEventListener?.('voiceschanged', listener);
 }

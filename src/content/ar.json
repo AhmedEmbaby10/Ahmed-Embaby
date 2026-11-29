@@ -8,5 +8,6 @@
   "capture.hold": "اضغط مطولًا لالتقاط الصور",
   "capture.count": "{n} صورة",
   "capture.needMore": "أكمل! بضع صور أخرى تساعدني على التعلم (على الأقل {min}).",
-  "noor.listen": "استمع"
+  "noor.listen": "استمع",
+  "noor.label": "نور"
 }

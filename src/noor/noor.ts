@@ -5,7 +5,7 @@ import { FACES, type Expression } from './faces';
 export type { Expression };
 
 const ROBOT = (face: string) => `
-<svg class="noor-robot" viewBox="0 0 140 150" width="120" height="129" role="img" aria-label="Noor" focusable="false">
+<svg class="noor-robot" viewBox="0 0 140 150" width="120" height="129" role="img" aria-label="${t('noor.label')}" focusable="false">
   <line x1="70" y1="6" x2="70" y2="20" stroke="#5b6b8c" stroke-width="5" stroke-linecap="round"/>
   <circle cx="70" cy="7" r="6" fill="#ffb84d"/>
   <rect x="4" y="52" width="10" height="34" rx="5" fill="#5b6b8c"/>
@@ -45,7 +45,9 @@ export function renderNoor(root: HTMLElement, expr: Expression, line?: string): 
     bubble.append(btn);
   };
   addListen();
-  onVoicesChanged(() => {
+  if (bubble.querySelector('.noor-listen')) return;
+  const unsubscribe = onVoicesChanged(() => {
     if (bubble.isConnected) addListen();
+    if (!bubble.isConnected || bubble.querySelector('.noor-listen')) unsubscribe();
   });
 }
