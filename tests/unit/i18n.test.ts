@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import ar from '../../src/content/ar.json';
 import en from '../../src/content/en.json';
 import { setLang, getLang, t } from '../../src/i18n';
@@ -47,7 +47,19 @@ describe('i18n engine', () => {
     expect(t('test.hello', { name: 'سارة' })).toContain('سارة');
   });
 
-  it('t throws on a missing key', () => {
+  it('t throws on a missing key in development', () => {
+    expect(import.meta.env.DEV).toBe(true);
     expect(() => t('no.such.key')).toThrow();
+  });
+
+  describe('in production', () => {
+    afterEach(() => vi.unstubAllEnvs());
+
+    it('t falls back to the key instead of throwing', () => {
+      vi.stubEnv('DEV', false);
+      setLang('ar');
+      expect(() => t('no.such.key')).not.toThrow();
+      expect(t('no.such.key')).toBe('no.such.key');
+    });
   });
 });

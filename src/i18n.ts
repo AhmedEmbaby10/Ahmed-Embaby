@@ -19,9 +19,11 @@ export function getLang(): Lang {
 }
 
 export function t(key: string, vars?: Record<string, string | number>): string {
-  const text = content[current][key];
+  let text = content[current][key];
   if (text === undefined) {
-    throw new Error(`Missing i18n key "${key}" for language "${current}"`);
+    // A missing key must never crash a child's screen; only development fails loudly.
+    if (import.meta.env.DEV) throw new Error(`Missing i18n key "${key}" for language "${current}"`);
+    text = content.en[key] ?? key;
   }
   if (!vars) return text;
   return text.replace(/\{(\w+)\}/g, (match, name: string) =>
