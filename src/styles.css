@@ -234,3 +234,14 @@ button:focus-visible { outline: 3px solid #ffb84d; outline-offset: 2px; }
 .l12-breakdown { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 1.15rem; font-weight: 600; }
 .l12-thumbs { display: flex; gap: 6px; overflow-x: auto; min-block-size: 40px; }
 .l12-thumbs img { flex: none; inline-size: 40px; block-size: 40px; border-radius: 8px; }
+
+.l13-camera:empty { display: none; }
+.l13-controls { display: flex; flex-direction: column; gap: 14px; }
+.l13-hint { margin: 0; color: #5b6b8c; line-height: 1.5; }
+.l13-said { display: flex; flex-direction: column; gap: 10px; }
+.conf-bars { display: flex; flex-direction: column; gap: 8px; }
+.conf-row { display: grid; grid-template-columns: minmax(4rem, 7rem) 1fr 3.2rem; align-items: center; gap: 10px; font-weight: 600; }
+.conf-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.conf-track { display: block; block-size: 16px; border-radius: 8px; background: #e8eef9; overflow: hidden; }
+.conf-fill { display: block; block-size: 100%; border-radius: 8px; background: #ffb84d; transition: inline-size 0.2s; }
+.conf-value { text-align: end; font-variant-numeric: tabular-nums; }

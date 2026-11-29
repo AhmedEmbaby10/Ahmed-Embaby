@@ -80,5 +80,21 @@
   "l12.continue": "On to the next lesson",
   "l12.testAgain": "Test Noor again",
   "l12.needTeaching": "I need to be taught first! Show me some things, then we can test me.",
-  "l12.goTeach": "Teach Noor first"
+  "l12.goTeach": "Teach Noor first",
+  "l13.intro": "Let's see how sure I am! Point the camera at one of your things. The bars show my confidence: how sure I am about each answer.",
+  "l13.dropTask": "Challenge: make my confidence drop! Cover the camera a little, move the thing far away, or make the room darker. Tap the button when my top bar is under 60%.",
+  "l13.dropDone": "My confidence dropped!",
+  "l13.dropYes": "You did it! When the view is bad, I am less sure. I need a clear picture, just like you need to see clearly.",
+  "l13.dropNo": "That's okay! I stayed pretty sure this time. A clear view helps me, and a dark or blurry view makes me less sure. You can try it any time.",
+  "l13.toUnknown": "Next challenge",
+  "l13.unknownTask": "Now show me something you never taught me, like a banana or a shoe. Then tell me which thing I said.",
+  "l13.noorSaid": "Noor said {name}",
+  "l13.unknownExplain": "I said “{name}” and I was {pct}% sure. But you never taught me this! I only know the 3 things you taught me, so I pick the closest one, even when I am wrong.",
+  "l13.discover": "Confidence is not correctness. I can be very sure and still be wrong!",
+  "l13.finish": "On to the next lesson!",
+  "l13.welcomeBack": "Welcome back! We already saw that being sure is not the same as being right. What shall we do?",
+  "l13.continue": "On to the next lesson",
+  "l13.again": "Do it again",
+  "l13.needTeaching": "I need to be taught first! Show me some things, then we can see how sure I am.",
+  "l13.goTeach": "Teach Noor first"
 }
