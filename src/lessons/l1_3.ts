@@ -18,6 +18,13 @@ export function isDrop(p: Prediction, names: string[]): boolean {
   return Math.max(...toPercents(p.confidences, names)) < DROP_BELOW_PERCENT;
 }
 
+/** The percent Noor gave to `name` in a prediction, or null when there is no prediction yet. */
+export function percentFor(p: Prediction | null, names: string[], name: string): number | null {
+  const i = names.indexOf(name);
+  if (!p || i < 0) return null;
+  return toPercents(p.confidences, names)[i];
+}
+
 function button(cls: string, text: string): HTMLButtonElement {
   const b = document.createElement('button');
   b.type = 'button';
@@ -125,6 +132,8 @@ export const lesson13: Screen = (root, ctx) => {
   }
 
   function showDropChallenge(): void {
+    // Frames seen while the camera warmed up do not count.
+    sawDrop = false;
     renderNoor(noor, 'curious', t('l13.intro'));
     const done = button('primary-button l13-drop', t('l13.dropDone'));
     done.addEventListener('click', () => {
@@ -158,9 +167,13 @@ export const lesson13: Screen = (root, ctx) => {
 
   function showDiscover(name: string): void {
     stopLive();
-    const pct = latest ? Math.max(...toPercents(latest.confidences, names)) : 0;
-    ctx.log('l13.unknown', `${name}:${pct}`);
-    renderNoor(noor, 'surprised', t('l13.unknownExplain', { name, pct }));
+    const pct = percentFor(latest, names, name);
+    ctx.log('l13.unknown', `${name}:${pct ?? 'none'}`);
+    renderNoor(
+      noor,
+      'surprised',
+      pct === null ? t('l13.unknownExplainNoPct', { name }) : t('l13.unknownExplain', { name, pct }),
+    );
     const finish = button('primary-button', t('l13.finish'));
     finish.addEventListener('click', async () => {
       finish.disabled = true;

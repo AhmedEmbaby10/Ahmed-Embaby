@@ -11,3 +11,17 @@ describe('isDrop', () => {
     expect(isDrop(p({ A: 1, B: 0, C: 0 }), ['A', 'B', 'C'])).toBe(false);
   });
 });
+
+import { percentFor } from '../../src/lessons/l1_3';
+
+describe('percentFor', () => {
+  const pred = p({ A: 0.8, B: 0.2, C: 0 });
+  it('gives the percent of the tapped name, not of the top class', () => {
+    expect(percentFor(pred, ['A', 'B', 'C'], 'B')).toBe(20);
+    expect(percentFor(pred, ['A', 'B', 'C'], 'A')).toBe(80);
+  });
+  it('is null with no prediction yet or an unknown name', () => {
+    expect(percentFor(null, ['A', 'B', 'C'], 'A')).toBeNull();
+    expect(percentFor(pred, ['A', 'B', 'C'], 'Z')).toBeNull();
+  });
+});

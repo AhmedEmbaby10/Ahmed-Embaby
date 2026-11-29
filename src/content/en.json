@@ -96,5 +96,6 @@
   "l13.continue": "On to the next lesson",
   "l13.again": "Do it again",
   "l13.needTeaching": "I need to be taught first! Show me some things, then we can see how sure I am.",
-  "l13.goTeach": "Teach Noor first"
+  "l13.goTeach": "Teach Noor first",
+  "l13.unknownExplainNoPct": "I said “{name}”. But you never taught me this! I only know the 3 things you taught me, so I pick the closest one, even when I am wrong."
 }
