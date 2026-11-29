@@ -1,2 +1,40 @@
 html, body { margin: 0; height: 100%; }
 #app { min-height: 100%; }
+
+.noor { display: flex; align-items: flex-start; gap: 12px; }
+.noor-robot { flex: none; }
+.noor-bubble {
+  position: relative;
+  margin-inline-start: 6px;
+  padding: 10px 14px;
+  background: #fff;
+  color: #1b2438;
+  border: 2px solid #c9d4ea;
+  border-radius: 16px;
+  max-inline-size: 16rem;
+  text-align: start;
+}
+.noor-bubble::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -9px;
+  inset-block-start: 22px;
+  inline-size: 14px;
+  block-size: 14px;
+  background: #fff;
+  border-inline-start: 2px solid #c9d4ea;
+  border-block-end: 2px solid #c9d4ea;
+  transform: rotate(45deg);
+}
+[dir='rtl'] .noor-bubble::before { transform: rotate(-45deg); }
+.noor-line { margin: 0; line-height: 1.5; }
+.noor-listen {
+  margin-block-start: 8px;
+  min-block-size: 44px;
+  padding-inline: 14px;
+  border: 0;
+  border-radius: 12px;
+  background: #1b2438;
+  color: #fff;
+  font: inherit;
+}

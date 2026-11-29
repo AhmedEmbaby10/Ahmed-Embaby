@@ -1,4 +1,5 @@
 import { t } from './i18n';
+import { renderNoor } from './noor/noor';
 
 export type CameraFailure = 'denied' | 'unavailable';
 export type CameraResult = { ok: true; stop(): void } | { ok: false; reason: CameraFailure };
@@ -49,11 +50,8 @@ export function renderCameraError(
   wrap.className = 'camera-error';
 
   const slot = document.createElement('div');
-  slot.className = 'noor-slot'; // Task 7 puts Noor here.
-
-  const msg = document.createElement('p');
-  msg.className = 'camera-error-text';
-  msg.textContent = t(reason === 'denied' ? 'camera.denied' : 'camera.unavailable');
+  slot.className = 'noor-slot';
+  renderNoor(slot, 'confused', t(reason === 'denied' ? 'camera.denied' : 'camera.unavailable'));
 
   const retry = document.createElement('button');
   retry.type = 'button';
@@ -61,6 +59,6 @@ export function renderCameraError(
   retry.textContent = t('camera.retry');
   retry.addEventListener('click', onRetry);
 
-  wrap.append(slot, msg, retry);
+  wrap.append(slot, retry);
   root.append(wrap);
 }

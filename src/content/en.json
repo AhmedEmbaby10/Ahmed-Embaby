@@ -7,5 +7,6 @@
   "camera.flip": "Flip camera",
   "capture.hold": "Hold to take pictures",
   "capture.count": "{n} pictures",
-  "capture.needMore": "Keep going! A few more pictures help me learn (at least {min})."
+  "capture.needMore": "Keep going! A few more pictures help me learn (at least {min}).",
+  "noor.listen": "Listen"
 }
