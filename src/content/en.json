@@ -1,4 +1,11 @@
 {
   "app.title": "Noor",
-  "test.hello": "Hi {name}"
+  "test.hello": "Hi {name}",
+  "camera.denied": "I can't see yet! Please allow the camera so we can learn together.",
+  "camera.unavailable": "I can't find a camera on this phone. Let's check it and try again.",
+  "camera.retry": "Try again",
+  "camera.flip": "Flip camera",
+  "capture.hold": "Hold to take pictures",
+  "capture.count": "{n} pictures",
+  "capture.needMore": "Keep going! A few more pictures help me learn (at least {min})."
 }
