@@ -61,7 +61,8 @@ export function summarise(log: LogEntry[]): ObserverSummary {
       close(e.at);
       const id = e.detail as ScreenId;
       if (isLesson(id)) open = { id, at: e.at };
-    } else if (e.event === 'assessment') out.assessment = e.detail;
+    } // The first answer is the measure of understanding; a later one never replaces it.
+    else if (e.event === 'assessment') out.assessment ??= e.detail;
     else if (e.event === 'feedback') out.feedback = e.detail;
     lastAt = e.at;
   }

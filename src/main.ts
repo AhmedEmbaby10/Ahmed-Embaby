@@ -9,6 +9,7 @@ import { lesson11 } from './lessons/l1_1';
 import { lesson12 } from './lessons/l1_2';
 import { lesson13 } from './lessons/l1_3';
 import { lesson14 } from './lessons/l1_4';
+import { endScreen } from './screens/end';
 
 registerScreen('lang', langScreen);
 registerScreen('intro', introScreen);
@@ -19,5 +20,6 @@ registerScreen('1.1', lesson11);
 registerScreen('1.2', lesson12);
 registerScreen('1.3', lesson13);
 registerScreen('1.4', lesson14);
+registerScreen('end', endScreen);
 
 void startApp(document.getElementById('app')!);
