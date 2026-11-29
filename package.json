@@ -1,0 +1,22 @@
+{
+  "name": "noor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "e2e": "playwright test --trace off"
+  },
+  "dependencies": {
+    "@playwright/test": "1.63.0",
+    "@tensorflow/tfjs": "4.22.0",
+    "@types/node": "22.20.7",
+    "fake-indexeddb": "6.2.8",
+    "idb-keyval": "6.3.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  }
+}
