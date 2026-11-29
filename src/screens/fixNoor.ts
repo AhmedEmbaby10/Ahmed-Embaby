@@ -31,7 +31,7 @@ function cat(x: number, fill: string, eye: string): string {
 export function fixNoorPicture(): string {
   const label = (x: number, text: string) =>
     `<text x="${x}" y="18" text-anchor="middle" font-size="13" font-weight="600" fill="#1b2438">${text}</text>`;
-  return `<svg class="fixnoor-picture" viewBox="0 0 330 150" role="img" aria-label="${t('end.pic.alt')}" focusable="false">
+  return `<svg class="fixnoor-picture" viewBox="0 0 330 150" role="img" focusable="false">
     <rect x="1" y="1" width="328" height="148" rx="16" fill="#f4f7fd" stroke="#c9d4ea" stroke-width="2"/>
     ${label(105, t('end.pic.learned'))}${label(268, t('end.pic.new'))}
     ${cat(15, '#f4902c', '#1b2438')}${cat(75, '#f4902c', '#1b2438')}${cat(135, '#f4902c', '#1b2438')}
@@ -71,6 +71,7 @@ export function runFixNoor(noor: HTMLElement, controls: HTMLElement, hooks: FixN
   const picture = document.createElement('div');
   picture.className = 'fixnoor-picture-slot';
   picture.innerHTML = fixNoorPicture();
+  picture.querySelector('svg')?.setAttribute('aria-label', t('end.pic.alt'));
 
   function ask(q: Question): void {
     const ids: readonly string[] = q === 'cause' ? CAUSES : FIXES;
