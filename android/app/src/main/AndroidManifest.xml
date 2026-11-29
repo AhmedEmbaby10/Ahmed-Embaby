@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
 
     <application
         android:allowBackup="false"
@@ -43,8 +42,7 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
-    <!-- Noor is fully offline: Capacitor serves the bundled files from assets through
-         WebViewAssetLoader at https://localhost, which needs no network. Strip INTERNET
-         even if a library would merge it in, so the app cannot reach the network. -->
-    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <!-- Kept (Ruling R12): Android WebView can refuse even locally served pages without it.
+         The page's Content-Security-Policy keeps all requests on its own origin instead. -->
+    <uses-permission android:name="android.permission.INTERNET" />
 </manifest>

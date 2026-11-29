@@ -172,6 +172,14 @@ test('full lesson with fake camera reaches live recognition and saves model', as
 
 test('lesson runs in Arabic with the real model', async ({ page }) => {
   test.setTimeout(120000);
+  // The real model, WebGL and capture thumbnails must all work under the page's CSP.
+  await page.addInitScript(() => {
+    const w = window as Window & { __cspViolations?: string[] };
+    w.__cspViolations = [];
+    document.addEventListener('securitypolicyviolation', (e) => {
+      w.__cspViolations!.push(`${e.effectiveDirective} ${e.blockedURI}`);
+    });
+  });
   await page.goto('/');
   await page.getByRole('button', { name: arMap['lang.ar'] }).click();
   await page.getByRole('button', { name: arMap['intro.start'] }).click();
@@ -185,6 +193,10 @@ test('lesson runs in Arabic with the real model', async ({ page }) => {
   const live = page.locator('.l11-live-label');
   await expect(live).not.toBeEmpty({ timeout: 20000 });
   expect(names).toContain(await live.textContent());
+  const violations = await page.evaluate(
+    () => (window as Window & { __cspViolations?: string[] }).__cspViolations,
+  );
+  expect(violations).toEqual([]);
 });
 
 /** Runs lesson 1.1 to the end with default names; leaves the app on 1.2. */

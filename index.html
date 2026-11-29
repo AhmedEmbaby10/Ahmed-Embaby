@@ -3,6 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Privacy guard: the page may only load from and talk to its own origin (spec §5).
+         'wasm-unsafe-eval' lets long.js (inside TF.js) compile its built-in WebAssembly
+         multiply helper; it does not allow JavaScript eval. -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: mediastream:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
     <title>Noor</title>
   </head>
   <body>
