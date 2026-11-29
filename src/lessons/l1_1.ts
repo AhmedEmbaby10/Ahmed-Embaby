@@ -32,6 +32,19 @@ export function resolveNames(raw: string[], defaults: string[]): NameCheck {
   return { ok: true, names };
 }
 
+/** True when 1.1 was finished and the saved Noor still knows exactly the saved names. */
+export function hasTrainedNoor(
+  p: { lessonDone: Record<string, boolean>; classNames: string[] },
+  clf: KnnClassifier,
+): boolean {
+  if (!p.lessonDone['1.1'] || p.classNames.length !== CLASS_COUNT) return false;
+  const labels = clf.labels();
+  return (
+    labels.length === CLASS_COUNT &&
+    p.classNames.every((n) => labels.includes(n) && clf.count(n) > 0)
+  );
+}
+
 function button(cls: string, text: string): HTMLButtonElement {
   const b = document.createElement('button');
   b.type = 'button';
@@ -70,9 +83,19 @@ export const lesson11: Screen = (root, ctx) => {
   controls.className = 'l11-controls';
   root.replaceChildren(step, noor, camera, controls);
 
-  const clf = new KnnClassifier();
+  // Committed to ctx only when the child finishes, so leaving halfway keeps the old Noor.
+  let clf = new KnnClassifier();
   const thumbs: string[] = [];
   let names: string[] = [];
+
+  // Flipping mid-hold must not keep feeding frames from the old camera.
+  camera.addEventListener(
+    'click',
+    (e) => {
+      if ((e.target as Element).closest('.camera-flip')) activeCapture?.dispatchEvent(new Event('pointercancel'));
+    },
+    true,
+  );
 
   const releaseCapture = () => {
     activeCapture?.dispatchEvent(new Event('pointercancel'));
@@ -83,6 +106,29 @@ export const lesson11: Screen = (root, ctx) => {
     view = null;
     camera.replaceChildren();
   };
+
+  /** A finished 1.1: keep the Noor the child already taught, or teach it again. */
+  function showWelcomeBack(): void {
+    step.hidden = true;
+    renderNoor(noor, 'happy', t('l11.welcomeBack'));
+    const keep = button('primary-button', t('l11.keepNoor'));
+    keep.addEventListener('click', () => {
+      clf = ctx.clf;
+      names = [...ctx.progress.classNames];
+      void startLive();
+    });
+    const again = button('secondary-button', t('l11.teachAgain'));
+    again.addEventListener('click', showNames);
+    controls.replaceChildren(keep, again);
+  }
+
+  async function startLive(): Promise<void> {
+    controls.replaceChildren();
+    const embedder = await embedderP;
+    if (disposed || !embedder) return;
+    view ??= mountCameraView(camera);
+    showLive(embedder);
+  }
 
   function showNames(): void {
     step.hidden = true;
@@ -180,8 +226,6 @@ export const lesson11: Screen = (root, ctx) => {
 
   function train(embedder: Embedder): void {
     // The pictures' numbers were added while capturing; this is Noor's "meal".
-    ctx.clf = clf;
-    ctx.progress.classNames = [...names];
     step.hidden = true;
     camera.hidden = true;
     renderNoor(noor, 'thinking', t('l11.eating'));
@@ -248,6 +292,8 @@ export const lesson11: Screen = (root, ctx) => {
     const finish = button('primary-button', t('l11.finish'));
     finish.addEventListener('click', async () => {
       finish.disabled = true;
+      ctx.clf = clf;
+      ctx.progress.classNames = [...names];
       ctx.progress.lessonDone['1.1'] = true;
       try {
         await ctx.save();
@@ -261,7 +307,8 @@ export const lesson11: Screen = (root, ctx) => {
     controls.replaceChildren(finish);
   }
 
-  showNames();
+  if (hasTrainedNoor(ctx.progress, ctx.clf)) showWelcomeBack();
+  else showNames();
 
   return () => {
     disposed = true;

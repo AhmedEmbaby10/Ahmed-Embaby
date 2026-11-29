@@ -45,7 +45,7 @@
   "observer.feedback": "Child's feedback",
   "observer.log": "Activity log",
   "observer.none": "Nothing yet",
-  "l11.nameIntro": "Let's teach me three things from around you! What are they called?",
+  "l11.nameIntro": "Teach me three things from around you! What are they called?",
   "l11.nameHint": "Leave a box empty to use the name shown in it.",
   "l11.nameLabel": "Thing {n}",
   "l11.default1": "pen",
@@ -63,5 +63,8 @@
   "l11.liveSays": "This looks most like your “{name}” pictures!",
   "l11.liveDone": "Next",
   "l11.discover": "I learned from the examples you gave me. I only know what your pictures showed me. Data is my food!",
-  "l11.finish": "On to the next lesson!"
+  "l11.finish": "On to the next lesson!",
+  "l11.welcomeBack": "Welcome back! I still have what I learned from your pictures. What shall we do?",
+  "l11.keepNoor": "Continue with my Noor",
+  "l11.teachAgain": "Teach Noor again"
 }

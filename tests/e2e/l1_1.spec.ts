@@ -186,3 +186,77 @@ test('lesson runs in Arabic with the real model', async ({ page }) => {
   await expect(live).not.toBeEmpty({ timeout: 20000 });
   expect(names).toContain(await live.textContent());
 });
+
+/** Runs lesson 1.1 to the end with default names; leaves the app on 1.2. */
+async function finishLesson(page: Page): Promise<void> {
+  await page.getByRole('button', { name: enMap['l11.namesGo'] }).click();
+  for (let i = 0; i < 3; i++) {
+    await setStubClass(page, i);
+    await captureEnough(page);
+    await nextButton(page).click();
+  }
+  await page.getByRole('button', { name: enMap['l11.liveDone'] }).click({ timeout: 5000 });
+  await page.getByRole('button', { name: enMap['l11.finish'] }).click();
+  await expect(page.locator('[data-screen="1.2"]')).toBeVisible();
+}
+
+test('going back to a finished 1.1 keeps the trained Noor without recapturing', async ({ page }) => {
+  await stubEmbedder(page);
+  await openLesson(page);
+  await finishLesson(page);
+  const before = await readIdb(page, 'model');
+
+  await page.getByRole('button', { name: enMap['header.back'] }).click();
+  await expect(page.locator('[data-screen="1.1"]')).toBeVisible();
+  await expect(page.getByText(enMap['l11.welcomeBack'])).toBeVisible();
+  // A reload on 1.1 offers the same choice (once the shell has stored the move back).
+  await expect.poll(async () => ((await readIdb(page, 'progress')) as { current: string }).current).toBe('1.1');
+  await page.reload();
+  await expect(page.getByText(enMap['l11.welcomeBack'])).toBeVisible();
+  await expect(page.getByRole('button', { name: enMap['l11.teachAgain'] })).toBeVisible();
+  await page.getByRole('button', { name: enMap['l11.keepNoor'] }).click();
+
+  await setStubClass(page, 2);
+  await expect(page.locator('.l11-live-label')).toHaveText(enMap['l11.default3']);
+  await expect(page.locator('.capture-button')).toHaveCount(0);
+  await page.getByRole('button', { name: enMap['l11.liveDone'] }).click();
+  await page.getByRole('button', { name: enMap['l11.finish'] }).click();
+  await expect(page.locator('[data-screen="1.2"]')).toBeVisible();
+  expect(await readIdb(page, 'model')).toEqual(before);
+});
+
+test('teach Noor again leaves the saved Noor until the lesson is finished', async ({ page }) => {
+  await stubEmbedder(page);
+  await openLesson(page);
+  await finishLesson(page);
+  const before = await readIdb(page, 'model');
+
+  await page.getByRole('button', { name: enMap['header.back'] }).click();
+  await page.getByRole('button', { name: enMap['l11.teachAgain'] }).click();
+  // The saved names are filled in for the child.
+  await expect(nameInput(page, 1)).toHaveValue(enMap['l11.default1']);
+  await page.getByRole('button', { name: enMap['l11.namesGo'] }).click();
+  await setStubClass(page, 0);
+  await captureEnough(page);
+  // Leaving halfway: the old Noor is still the one that is saved and restored.
+  await page.reload();
+  await expect(page.getByText(enMap['l11.welcomeBack'])).toBeVisible();
+  expect(await readIdb(page, 'model')).toEqual(before);
+});
+
+test('flipping the camera mid-hold stops taking pictures', async ({ page }) => {
+  await stubEmbedder(page);
+  await openLesson(page);
+  await page.getByRole('button', { name: enMap['l11.namesGo'] }).click();
+  const capture = page.locator('.capture-button');
+  await expect(capture).toBeEnabled();
+  // A second finger: the capture is still held when flip is tapped.
+  await capture.dispatchEvent('pointerdown');
+  await expect(capture).toContainText(/[1-9]/);
+  await page.locator('.camera-flip').dispatchEvent('click');
+  const count = () => capture.textContent().then((s) => Number(s!.match(/\d+/)?.[0] ?? 0));
+  const afterFlip = await count();
+  await page.waitForTimeout(600);
+  expect(await count()).toBe(afterFlip);
+  expect(afterFlip).toBeLessThan(30);
+});
